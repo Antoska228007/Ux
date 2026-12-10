@@ -1,0 +1,93 @@
+.profile-intro  {
+  display: grid;
+  grid-template-columns: 150px 1fr 270px;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 20px 28px;
+}
+
+.profile-intro img  {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #ddd;
+}
+
+.profile-intro div  {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-intro div strong  {
+  font-size: 22px;
+}
+
+.profile-intro div span  {
+  color: var(--muted-text);
+}
+
+.settings  {
+  margin-top: 22px;
+}
+
+.tabs.profile-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tabs.profile-tabs button {
+  height: auto;
+  min-height: 65px;
+  padding: 8px;
+  font-size: clamp(.85rem, 1.55vw, 1.2rem);
+  overflow-wrap: anywhere;
+}
+
+.profile-tabs button:focus-visible {
+  outline-offset: -5px;
+}
+
+@media (max-width: 800px) {
+  .tabs.profile-tabs button {
+    min-height: 44px;
+  }
+}
+
+.setting  {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+  gap: clamp(10px, 2vw, 20px);
+  padding: 8px clamp(8px, 1.5vw, 16px);
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+}
+
+.setting > div  {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.setting small  {
+  color: var(--muted-text);
+  font-size: clamp(0.9rem, 1.3vw, 1rem);
+  overflow-wrap: anywhere;
+}
+
+.setting button {
+  flex: 0 0 min(40%, 270px);
+}
+
+.setting button,
+.profile-intro > button,
+.profile-return button {
+  min-height: 44px;
+  font-size: clamp(0.9rem, 1.25vw, 1rem);
+}
+
+.profile-return {
+  margin-top: 24px;
+}

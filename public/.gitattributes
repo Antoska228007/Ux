@@ -1,0 +1,2 @@
+# Keep the prototype's PNG assets available in an ordinary Git clone.
+*.png -filter -diff -merge -text

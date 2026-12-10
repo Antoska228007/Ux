@@ -1,0 +1,305 @@
+@media (max-width: 800px)  {
+  .page-body, .section  {
+    padding: 12px 26px;
+  }
+
+  .page-body > h1  {
+    font-size: 21px;
+    margin-bottom: 12px;
+  }
+
+  .section h2, .subheading h2  {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .arrow  {
+    font-size: 17px;
+  }
+
+  .dark-button, .light-button, .danger-button  {
+    min-height: 28px;
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+
+  .exam-grid, .listing-grid  {
+    gap: 10px;
+  }
+
+  .exam-card  {
+    padding: 10px;
+    min-height: 158px;
+  }
+
+  .exam-card small, .card-copy small  {
+    font-size: 8px;
+  }
+
+  .exam-card h3, .card-copy h3  {
+    font-size: 14px;
+  }
+
+  .exam-card p  {
+    font-size: 10px;
+    margin: 3px 0 10px;
+  }
+
+  .exam-card > div  {
+    gap: 6px;
+  }
+
+  .pagination  {
+    margin: 14px 0;
+    gap: 5px;
+  }
+
+  .pagination button  {
+    height: 44px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .help-bar  {
+    padding: 10px 12px;
+  }
+
+  .help-bar strong  {
+    font-size: 13px;
+  }
+
+  .help-bar span  {
+    font-size: 10px;
+  }
+
+  .help-bar div  {
+    gap: 3px;
+  }
+
+  .doctor-visual  {
+    height: 88px;
+    padding: 6px 14px 0;
+    gap: 12px;
+  }
+
+  .doctor-visual img  {
+    width: 70px;
+    height: 80px;
+  }
+
+  .doctor-visual > span  {
+    font-size: 20px;
+  }
+
+  .doctor-visual small  {
+    font-size: 7px;
+    margin-top: 5px;
+  }
+
+  .card-copy  {
+    padding: 8px 10px;
+  }
+
+  .card-copy p  {
+    font-size: 10px;
+    margin: 2px 0 6px;
+  }
+
+  .work-card > img  {
+    height: 83px;
+  }
+
+  .profile-intro  {
+    grid-template-columns: 70px 1fr 135px;
+    padding: 5px 8px 15px;
+  }
+
+  .profile-intro img  {
+    width: 60px;
+    height: 60px;
+  }
+
+  .profile-intro div  {
+    gap: 3px;
+    font-size: 14px;
+  }
+
+  .profile-intro div strong  {
+    font-size: 17px;
+  }
+
+  .settings  {
+    margin-top: 12px;
+  }
+
+  .setting  {
+    min-height: 64px;
+  }
+
+  .tabs  {
+    margin-bottom: 18px;
+  }
+
+  .tabs button  {
+    height: 33px;
+    font-size: 10px;
+  }
+
+  .subheading  {
+    margin: 14px 0 8px;
+  }
+
+  .subheading span  {
+    font-size: 9px;
+  }
+
+  .appointment  {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .appointment-head h3  {
+    font-size: 14px;
+  }
+
+  .appointment-head p  {
+    font-size: 9px;
+    margin: 3px 0;
+  }
+
+  .appointment-head > span  {
+    padding: 3px 12px;
+    font-size: 8px;
+  }
+
+  .appointment-info  {
+    grid-template-columns: 1fr 90px;
+    gap: 5px 10px;
+    margin: 8px 0;
+  }
+
+  .appointment-info strong  {
+    font-size: 12px;
+  }
+
+  .appointment-info b  {
+    padding: 4px 12px;
+    font-size: 11px;
+  }
+
+  .progress  {
+    padding-top: 7px;
+    gap: 8px;
+    font-size: 8px;
+  }
+
+  .appointment-actions  {
+    gap: 5px;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 560px)  {
+  .header-inner {
+    gap: 5px;
+    height: 64px;
+  }
+
+  .logo {
+    align-self: center;
+    width: auto;
+    min-height: 44px;
+    gap: 5px;
+    padding-inline: 8px;
+  }
+
+  .logo img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .logo strong,
+  .header-control {
+    font-size: 17px;
+  }
+
+  .header-control {
+    gap: 5px;
+    padding-inline: 6px;
+  }
+
+  .header-actions {
+    gap: 2px;
+  }
+
+  .header-search-label,
+  .header-control .person-icon {
+    display: none;
+  }
+
+  .patient-masthead-inner {
+    gap: 12px;
+    min-height: 70px;
+    padding-block: 8px;
+  }
+
+  .patient-masthead p {
+    font-size: 23px;
+  }
+
+  .patient-menu-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .patient-menu .menu-icon {
+    width: 19px;
+    height: 2px;
+    box-shadow: 0 -6px currentColor, 0 6px currentColor;
+  }
+
+  .breadcrumb ol {
+    min-height: 44px;
+    font-size: 17px;
+  }
+
+  .hero {
+    min-height: clamp(280px, 84vw, 390px);
+  }
+
+  .page-body, .section  {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .quick-grid,
+  .compact-exams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exam-grid, .listing-grid  {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-intro  {
+    grid-template-columns: 60px 1fr;
+  }
+
+  .profile-intro > button  {
+    grid-column: 1/-1;
+    margin-top: 10px;
+  }
+
+  .appointment-actions  {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-info  {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-info strong:last-child  {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

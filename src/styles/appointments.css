@@ -1,0 +1,137 @@
+.tabs  {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 35px;
+}
+
+.tabs button  {
+  height: 65px;
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.tabs button.active  {
+  background: #eee;
+  border-bottom: 3px solid #292929;
+  font-weight: 700;
+}
+
+.subheading  {
+  margin: 28px 0 16px;
+}
+
+.subheading h2  {
+  margin: 0;
+}
+
+.appointment  {
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.appointment-head  {
+  display: flex;
+  justify-content: space-between;
+}
+
+.appointment-head h3  {
+  font-size: 24px;
+}
+
+.appointment-head p  {
+  margin: 8px 0;
+}
+
+.appointment-head > span  {
+  align-self: flex-start;
+  background: #e7f4ed;
+  color: #287a55;
+  border: 1px solid #c7e4d5;
+  padding: 7px 25px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.past .appointment-head > span  {
+  background: #eee;
+  color: #555;
+  border-color: #ddd;
+}
+
+.appointment-info  {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  align-items: center;
+  gap: 10px 30px;
+  margin: 18px 0;
+}
+
+.appointment-info strong  {
+  font-size: 21px;
+}
+
+.appointment-info b  {
+  background: #f3f3f3;
+  padding: 9px 28px;
+  width: max-content;
+  grid-row: 2;
+}
+
+.appointment-info strong:last-child  {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.progress  {
+  border-top: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 16px;
+}
+
+.progress progress {
+  flex: 1;
+  min-width: 40px;
+  height: 8px;
+}
+
+.appointment-actions  {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.appointment-details-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.appointment-details-toggle[aria-expanded="true"] .appointment-details-chevron {
+  transform: rotate(225deg);
+}
+
+.appointment-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px 20px;
+  margin: 14px 0 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid #e1e1e1;
+  background: #f2f3f4;
+}
+
+.appointment-details dt {
+  color: var(--muted-text);
+  font-size: 13px;
+}
+
+.appointment-details dd {
+  margin: 4px 0 0;
+  font-size: clamp(0.9rem, 1.4vw, 1rem);
+}

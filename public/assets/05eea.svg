@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="81" height="65" viewBox="0 0 81 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Search-Button">
+<path id="Vector" d="M77.5 0.5H3.5C1.84315 0.5 0.5 1.84315 0.5 3.5V61.5C0.5 63.1569 1.84315 64.5 3.5 64.5H77.5C79.1569 64.5 80.5 63.1569 80.5 61.5V3.5C80.5 1.84315 79.1569 0.5 77.5 0.5Z" fill="#292929" stroke="#292929"/>
+<path id="Vector_2" d="M47.5 30.5C47.5 35.4706 43.4706 39.5 38.5 39.5C33.5294 39.5 29.5 35.4706 29.5 30.5C29.5 25.5294 33.5294 21.5 38.5 21.5C43.4706 21.5 47.5 25.5294 47.5 30.5Z" stroke-width="2.5" stroke="white"/>
+<path id="Vector_3" d="M45.5 37.5L53.5 45.5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</svg>

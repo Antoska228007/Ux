@@ -1,0 +1,213 @@
+@media (min-width: 801px) {
+  .page-body.exams-page {
+    padding-block: 22px 18px;
+  }
+
+  .exams-page .exam-card {
+    min-height: 214px;
+  }
+}
+
+:is(.exam-card, .doctor-card, .work-card):is(:hover, :focus-within) {
+  border-color: #767676;
+  background: #f5f5f5;
+  box-shadow: 0 3px 12px rgb(0 0 0 / .1);
+}
+
+.exam-grid, .listing-grid  {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.listing-grid:not(:empty) + .help-bar {
+  margin-top: clamp(16px, 2.5vw, 28px);
+}
+
+.exam-card  {
+  border: 1px solid #ddd;
+  padding: 22px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.exam-card small, .card-copy small, .compact-exams small  {
+  color: var(--muted-text);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.exam-card h3, .card-copy h3  {
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+.exam-card p  {
+  margin: 7px 0 24px;
+}
+
+.exam-card > div  {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.pagination  {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.pagination button  {
+  min-width: 44px;
+  height: 54px;
+  border: 1px solid #ddd;
+  background: white;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pagination button.active  {
+  background: #292929;
+  color: white;
+}
+
+.pagination button:disabled  {
+  background: #f4f4f4;
+  color: #bbb;
+}
+
+.help-bar  {
+  background: #f4f4f4;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.help-bar div  {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.help-bar strong  {
+  font-size: 22px;
+}
+
+.help-bar span  {
+  color: var(--muted-text);
+}
+
+.exam-search {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.directory-controls {
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+}
+
+.exam-search > div {
+  display: grid;
+  gap: 6px;
+}
+
+.exam-search input,
+.exam-search select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #767676;
+  padding: 8px 12px;
+  background: white;
+}
+
+.exam-results {
+  margin: 16px 0;
+}
+
+.exam-results > p {
+  margin: 0 0 12px;
+}
+
+@media (max-width: 560px) {
+  .exam-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.result-count {
+  margin: 14px 0;
+  font-weight: 700;
+}
+
+.doctor-card, .work-card  {
+  border: 1px solid #ddd;
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .doctor-card:hover .doctor-visual img,
+  .work-card:hover > img {
+    filter: brightness(.9);
+  }
+}
+
+.doctor-visual  {
+  height: 195px;
+  background: #eee;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px 40px 0;
+  gap: 30px;
+}
+
+.doctor-visual img  {
+  width: 145px;
+  height: 170px;
+  object-fit: contain;
+  align-self: flex-end;
+}
+
+.doctor-visual > span  {
+  color: #aaa;
+  font-size: 38px;
+  align-self: center;
+}
+
+.doctor-visual small  {
+  display: block;
+  color: var(--muted-text);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.card-copy  {
+  padding: 18px 24px;
+}
+
+.card-copy p  {
+  color: var(--muted-text);
+  margin: 5px 0 14px;
+}
+
+.card-copy .dark-button  {
+  width: 100%;
+}
+
+.work-card > img  {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  background: #eee;
+}
