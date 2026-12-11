@@ -1,6 +1,7 @@
 import type { Booking, BookingOutcome, BookingWorkplace } from "../../booking";
 import BookingActions from "../../components/booking/BookingActions";
 import BookingSummary from "../../components/booking/BookingSummary";
+import { bookingSteps } from "../../data/bookingSteps";
 import type { Go } from "../../navigation";
 
 const outcomeCopy = {
@@ -28,13 +29,11 @@ export default function BookingOutcomePage({
   outcome,
   booking,
   go,
-  onContact,
   onWorkplaceDetails,
 }: {
   outcome: BookingOutcome;
   booking: Booking;
   go: Go;
-  onContact: () => void;
   onWorkplaceDetails: (workplace: BookingWorkplace) => void;
 }) {
   const copy = outcomeCopy[outcome];
@@ -43,21 +42,21 @@ export default function BookingOutcomePage({
   return (
     <>
       <section className={confirmed ? "error-message success-message" : "error-message"} role="status">
-        <i>{copy.icon}</i>
+        <i aria-hidden="true">{copy.icon}</i>
         <h1>{copy.title}</h1>
         <p>{copy.message}</p>
         {!confirmed && <strong>Objednávka nebola vytvorená.</strong>}
       </section>
-      <section className="flow-panel">
-        <div className="section-title">
+      <section className="flow-panel review-panel">
+        <div className="review-panel-heading">
           <h2>{copy.summaryTitle}</h2>
           <span className={confirmed ? "status-badge" : "status-badge unavailable-badge"}>
             {copy.status}
           </span>
         </div>
-        <BookingSummary booking={booking} onWorkplaceDetails={onWorkplaceDetails} />
+        <BookingSummary booking={booking} outcome={outcome} onWorkplaceDetails={onWorkplaceDetails} />
       </section>
-      {confirmed ? (
+      {confirmed && (
         <aside className="flow-note preparation-link">
           <div>
             <h2>Príprava na vyšetrenie</h2>
@@ -65,10 +64,12 @@ export default function BookingOutcomePage({
           </div>
           <button className="dark-button" onClick={() => go("preparation")}>Pozrieť prípravu</button>
         </aside>
-      ) : (
-        <p>Vyšetrenie a pracovisko zostávajú vybrané.</p>
       )}
-      <BookingActions onContact={onContact} onNext={() => go(copy.nextPage)} nextLabel={copy.nextLabel} />
+      <BookingActions
+        back={{ label: bookingSteps[0].backLabel, onClick: () => go("exams") }}
+        onNext={() => go(copy.nextPage)}
+        nextLabel={copy.nextLabel}
+      />
     </>
   );
 }

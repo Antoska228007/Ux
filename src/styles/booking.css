@@ -1,3 +1,37 @@
+.booking-icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+
+.booking-date {
+  display: block;
+}
+
+.booking-date::first-letter {
+  text-transform: uppercase;
+}
+
+.booking-time {
+  display: inline-block;
+  width: max-content;
+  padding: 5px 14px;
+  border-radius: 4px;
+  background: #efefef;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.booking-time[data-outcome="confirmed"] {
+  color: #216147;
+  background: #e7f4ed;
+}
+
+.booking-time[data-outcome="unavailable"] {
+  color: #963838;
+  background: #faebeb;
+}
+
 .booking-steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -160,10 +194,90 @@
   min-width: 150px;
 }
 
-.patient-data  {
+.flow-panel.review-panel {
+  padding: clamp(14px, 1.7vw, 22px);
+  margin: clamp(14px, 1.6vw, 22px) 0;
+}
+
+.flow-panel.review-panel h2 {
+  font-size: clamp(1.05rem, 1.65vw, 1.35rem);
+  font-weight: 700;
+  margin: 0;
+}
+
+.review-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.review-panel .light-button {
+  min-width: clamp(84px, 10vw, 132px);
+  min-height: 44px;
+  padding-inline: clamp(8px, 1.2vw, 16px);
+  font-size: clamp(.85rem, 1.2vw, 1rem);
+}
+
+.flow-summary-compact > div {
+  position: relative;
+  padding: 12px 0 12px 34px;
+}
+
+.flow-summary-compact > div:last-child {
+  padding-bottom: 2px;
+}
+
+.flow-summary-compact dt {
+  margin-bottom: 3px;
+  font-size: clamp(.8rem, 1.15vw, .95rem);
+}
+
+.flow-summary-compact dt .booking-icon {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 15px;
+  width: 24px;
+  height: 24px;
+  color: #737973;
+}
+
+.flow-summary-compact dd {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.flow-summary-compact .flow-summary-value {
+  font-size: clamp(.95rem, 1.5vw, 1.2rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.flow-summary-compact dd small {
+  margin-top: 5px;
+  font-size: clamp(.8rem, 1.15vw, .95rem);
+}
+
+.flow-summary-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(6px, 1vw, 16px);
+}
+
+.patient-data {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 12px clamp(8px, 2vw, 24px);
+  font-size: clamp(.85rem, 1.2vw, 1rem);
+}
+
+.patient-data dt {
+  color: var(--muted-text);
 }
 
 .patient-data dd  {
@@ -189,143 +303,349 @@
   background: #fff0f0;
 }
 
-.workplace-map  {
-  height: 550px;
+.workplace-map {
+  width: 100%;
+  aspect-ratio: 1.95;
+  min-height: 240px;
+  max-height: 540px;
   margin-top: clamp(16px, 2.4vw, 28px);
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   border: 1px solid #ddd;
+  border-radius: 3px;
 }
 
-.workplace-map svg  {
+.workplace-map-layer,
+.workplace-map-drawing {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.map-pin  {
-  position: absolute;
-  border: 3px solid white;
-  width: 48px;
-  height: 48px;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  background: #7f8781;
-  color: white;
-  font-size: 20px;
-  cursor: pointer;
+.workplace-map-drawing {
+  transform: scale(var(--map-zoom));
+  transition: transform var(--panel-motion);
 }
 
-.map-pin.selected  {
+.map-pin {
+  position: absolute;
+  left: calc(50% + (var(--map-x) - 50%) * var(--map-zoom));
+  top: calc(50% + (var(--map-y) - 50%) * var(--map-zoom));
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding-bottom: 3px;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: left var(--panel-motion), top var(--panel-motion), transform 150ms ease-in-out;
+}
+
+.map-pin::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 6px;
+  background: #69736b;
+  transform: rotate(-45deg);
+}
+
+.map-pin.selected::before {
   background: #292929;
 }
 
-.pin-0  {
-  left: 30%;
-  top: 50%;
+.map-pin span {
+  position: relative;
 }
 
-.pin-1  {
-  left: 48%;
-  top: 60%;
+.pin-0 {
+  --map-x: 33%;
+  --map-y: 54%;
 }
 
-.pin-2  {
-  left: 74%;
-  top: 24%;
+.pin-1 {
+  --map-x: 51%;
+  --map-y: 61%;
 }
 
-.place-search, .slot-filters  {
+.pin-2 {
+  --map-x: 77%;
+  --map-y: 31%;
+}
+
+.map-zoom-controls,
+.map-reset {
+  position: absolute;
+  inset-inline-end: 10px;
+}
+
+.map-zoom-controls {
+  display: grid;
+  top: 10px;
+}
+
+.map-control.light-button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 20px;
+}
+
+.map-control:disabled {
+  color: #777;
+  opacity: 1;
+}
+
+.map-reset {
+  bottom: 10px;
+}
+
+.map-reset .booking-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.place-search,
+.slot-search {
+  margin: clamp(12px, 1.5vw, 20px) 0;
+}
+
+.place-search {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+}
+
+.booking-search {
   display: flex;
-  gap: 16px;
-  margin: 25px 0;
+  gap: 8px;
 }
 
-.place-search input, .slot-filters input  {
-  width: 100%;
+.booking-search input,
+.slot-toolbar input,
+.slot-time-filter select {
   min-width: 0;
-  min-height: 50px;
-  padding: 10px 16px;
+  min-height: 44px;
+  padding: 8px 12px;
   border: 1px solid #ddd;
+  background: white;
+  font-size: clamp(.85rem, 1.2vw, 1rem);
 }
 
-.slot-filters > input  {
-  flex: 1;
+.booking-search input {
+  width: 100%;
 }
 
-.slot-filters label  {
+.booking-search .booking-search-submit {
+  display: none;
+  flex: 0 0 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.booking-search-submit .booking-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.workplace-filter.light-button {
+  gap: 6px;
+  padding-inline: clamp(8px, 1.65vw, 20px);
+  font-size: clamp(.85rem, 1.15vw, 1rem);
+}
+
+.flow-panel.place-choice,
+.flow-panel.selected-slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px clamp(10px, 2vw, 22px);
+  margin: 0 0 12px;
+  padding: clamp(12px, 1.45vw, 18px);
+}
+
+.place-choice.selected,
+.selected-slot {
+  background: #f1f1f1;
+}
+
+.place-choice h3,
+.selected-slot h3,
+.slot-day h3 {
+  font-size: clamp(1rem, 1.65vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.place-choice h3,
+.place-choice-address {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.flow-choice  {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  background: #f2f2f2;
+.workplace-number {
+  display: grid;
+  place-items: center;
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #292929;
+  color: white;
+  font-size: .9em;
 }
 
-.flow-choice > div:last-child  {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
+.place-choice-address {
+  margin-top: 6px;
 }
 
-.flow-choice small {
-  display: block;
-  margin-bottom: 6px;
+.place-choice-address .booking-icon {
+  color: #737973;
+}
+
+.place-choice-actions {
+  display: grid;
+  justify-items: end;
+  gap: 7px;
+}
+
+.place-choice-actions button {
+  min-width: clamp(110px, 16vw, 180px);
+  min-height: 44px;
+  padding-inline: 8px;
+  font-size: clamp(.8rem, 1.15vw, 1rem);
+}
+
+.selected-slot small {
   color: var(--muted-text);
+  font-weight: 700;
 }
 
-.slot-day  {
-  padding: 25px;
+.selected-slot p {
+  margin-top: 4px;
 }
 
-.time-slots  {
+.slot-toolbar {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 10px 14px;
+  margin-bottom: 12px;
 }
 
-.time-slots button  {
-  min-width: 120px;
+.slot-toolbar h2 {
+  font-size: clamp(1.1rem, 1.85vw, 1.45rem);
+  font-weight: 700;
 }
 
-.time-slots button.selected  {
+.slot-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  font-size: clamp(.85rem, 1.15vw, 1rem);
+}
+
+.flow-panel.slot-day {
+  margin: 0 0 12px;
+  padding: clamp(12px, 1.4vw, 18px);
+}
+
+.slot-day-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.slot-day-heading p {
+  color: var(--muted-text);
+  margin-top: 4px;
+}
+
+.slot-time-filter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-inline-start: 8px;
+  border: 1px solid #ddd;
+  font-size: .875rem;
+}
+
+.slot-time-filter select {
+  max-width: 100%;
+  border: 0;
+  padding: 4px 5px;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+}
+
+.time-slots button {
+  position: relative;
+  min-height: 44px;
+  padding-inline: 6px;
+  font-size: clamp(.88rem, 1.25vw, 1rem);
+}
+
+.time-slots button[aria-pressed="true"] {
   color: white;
   background: #292929;
   border-color: #292929;
 }
 
+.time-slots .booking-icon {
+  position: absolute;
+  inset-inline-end: clamp(5px, 1vw, 12px);
+}
+
 .error-message {
   text-align: center;
-  background: #f3f3f3;
-  padding: 30px;
+  background: #f1f1f1;
+  margin-top: clamp(14px, 1.6vw, 22px);
+  padding: clamp(18px, 2.4vw, 28px);
 }
 
 .error-message i {
-  width: 70px;
-  height: 70px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 1px solid #e8a8a8;
   color: #a94444;
+  background: #faebeb;
   display: grid;
   place-items: center;
   margin: 0 auto;
   font-style: normal;
-  font-size: 48px;
+  font-size: 30px;
 }
 
 .error-message h1 {
-  font-size: 36px;
-  margin: 18px 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 12px 0 8px;
 }
 
 .error-message p {
-  font-size: 20px;
-  margin: 8px;
+  margin: 0;
+}
+
+.error-message strong {
+  display: block;
+  margin-top: 6px;
 }
 
 .success-message i  {
@@ -339,6 +659,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+}
+
+.preparation-link h2 {
+  font-weight: 700;
+  margin-bottom: 4px;
 }
 
 .flow-panel.preparation-summary {
@@ -430,6 +755,10 @@
 }
 
 @media (max-width: 800px)  {
+  .pin-2 {
+    --map-x: 72%;
+  }
+
   .back-actions,
   .outcome-actions {
     margin: 14px 0;
@@ -457,7 +786,7 @@
 
   .error-message p,
   .error-message strong {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .flow-steps > button  {
@@ -498,16 +827,16 @@
     padding: 16px 0;
   }
 
-  .flow-summary > div  {
+  .flow-summary:not(.flow-summary-compact) > div {
     padding: 14px 0;
   }
 
-  .flow-summary dt  {
+  .flow-summary:not(.flow-summary-compact) dt {
     font-size: 12px;
     margin-bottom: 6px;
   }
 
-  .flow-summary dd  {
+  .flow-summary:not(.flow-summary-compact) dd {
     gap: 12px;
   }
 
@@ -523,47 +852,9 @@
     min-width: 95px;
   }
 
-  .workplace-map  {
-    height: 300px;
-  }
-
-  .map-pin  {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
-  }
-
-  .place-search, .slot-filters  {
-    gap: 10px;
-    margin: 16px 0;
-  }
-
-  .place-search input, .slot-filters input  {
-    min-height: 36px;
-    padding: 8px;
-    font-size: 12px;
-  }
-
-  .slot-filters label  {
-    font-size: 12px;
-  }
-
   .status-badge  {
     padding: 5px 12px;
     font-size: 10px;
-  }
-
-  .time-slots  {
-    gap: 12px;
-  }
-
-  .time-slots button  {
-    min-width: 80px;
-  }
-
-  .patient-data  {
-    font-size: 13px;
-    gap: 16px;
   }
 
   .preparation-step-actions button  {
@@ -599,23 +890,24 @@
     flex-wrap: wrap;
   }
 
-  .slot-filters  {
-    flex-direction: column;
+  .booking-search .booking-search-submit {
+    display: inline-flex;
   }
 
-  .slot-filters label  {
-    justify-content: space-between;
+  .pin-2 {
+    --map-x: 65%;
   }
 
-  .slot-filters label input  {
-    width: 65%;
+  .slot-time-filter select {
+    max-width: 98px;
   }
 
-  .flow-choice  {
-    align-items: flex-start;
+  .flow-summary-compact .flow-summary-controls {
+    flex-wrap: wrap;
+    max-width: 100px;
   }
 
-  .flow-summary dd  {
+  .flow-summary:not(.flow-summary-compact) dd {
     align-items: flex-start;
   }
 
@@ -650,15 +942,6 @@
 
   .booking-flow > h1  {
     line-height: 1.3;
-  }
-
-  .patient-data  {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .patient-data dd  {
-    margin-bottom: 10px;
   }
 
 }

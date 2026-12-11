@@ -4,12 +4,14 @@ export type ExamCatalogItem = {
   type: string;
   title: string;
   text: string;
+  subtitle?: string;
 };
 
 export const examItems: readonly ExamCatalogItem[] = [
   {
     type: "USG",
     title: abdominalUltrasoundTitle,
+    subtitle: "Ultrazvukové vyšetrenie",
     text: "Ultrazvukové vyšetrenie orgánov brušnej dutiny, napríklad pečene, žlčníka a obličiek."
   },
   {
@@ -25,11 +27,13 @@ export const examItems: readonly ExamCatalogItem[] = [
   {
     type: "CT",
     title: "CT vyšetrenie",
+    subtitle: "Počítačová tomografia",
     text: "Zobrazovacie vyšetrenie vybranej oblasti tela pomocou röntgenového žiarenia."
   },
   {
     type: "MR",
     title: "MR vyšetrenie",
+    subtitle: "Magnetická rezonancia",
     text: "Zobrazovacie vyšetrenie orgánov a tkanív pomocou magnetického poľa a rádiových vĺn."
   },
   {

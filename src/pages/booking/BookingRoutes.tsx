@@ -16,7 +16,6 @@ type BookingRoutesProps = {
   booking: Booking;
   go: Go;
   updateBooking: (patch: Partial<Booking>) => void;
-  onContact: () => void;
   confirmBooking: () => void;
   openProfile: () => void;
   onWorkplaceDetails: (workplace: BookingWorkplace) => void;
@@ -27,7 +26,6 @@ export default function BookingRoutes({
   booking,
   go,
   updateBooking,
-  onContact,
   confirmBooking,
   openProfile,
   onWorkplaceDetails,
@@ -77,7 +75,6 @@ export default function BookingRoutes({
           outcome={page}
           booking={booking}
           go={go}
-          onContact={onContact}
           onWorkplaceDetails={onWorkplaceDetails}
         />
       );

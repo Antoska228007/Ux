@@ -68,7 +68,6 @@ export default function AppRoutes({
           booking={app.booking}
           updateBooking={app.updateBooking}
           go={app.go}
-          onContact={app.toggleContacts}
           confirmBooking={app.confirmBooking}
           openProfile={app.openProfileFromBooking}
           onWorkplaceDetails={app.showWorkplaceDetails}

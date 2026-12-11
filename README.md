@@ -51,4 +51,18 @@ Vo Figma Make vznikol základ rozhrania, z ktorého bol exportovaný projekt Rea
 | `src/styles/`, `public/` | Štýly a grafické podklady |
 | `tests/` | Kontroly navigácie a dostupnosti ukážkového termínu |
 
-<!-- Ak chceš priložiť Figma Design, FigJam alebo porovnanie používateľských testov, pridaj samostatnú sekciu „Nepovinné podklady“ na koniec README.md. -->
+## Nepovinné podklady
+
+### Prehľad zmien oproti digitálnemu prototypu
+
+| Problém alebo zistenie | Vykonaná zmena | Zdroj rozhodnutia | Stav overenia |
+| :--- | :--- | :--- | :--- |
+| Svetlá päta slúžila len na zobrazenie názvu a roku. | Päta má tmavé pozadie, odkazy na vyšetrenia, termíny a informácie o projekte a ovládací prvok na rozbalenie kontaktov. | Porovnanie pôvodného a upraveného rozhrania | Otvorenie a zatvorenie kontaktov bolo overené v Chrome na počítači aj pri mobilnej šírke. |
+| Tlačidlá „Kontaktovať nás“ a „Na hlavnú stránku“ odvádzali pozornosť od krokov objednania. | Zo všetkých štyroch krokov boli odstránené obe tlačidlá. V spodnej časti každého kroku sú voľby na návrat a pokračovanie. | Prechod štyrmi krokmi objednania | Prechod krokmi aj návrat k výberu času boli overené v Chrome. |
+| Navigačná cesta splývala s hlavičkou a návrat na úvod nebol zrejmý. | Navigačná cesta má vlastný svetlosivý pruh. Na podstránkach odkaz „Úvod“ vedie na hlavnú stránku a aktuálna stránka je označená. | Kontrola orientácie pri prechode z úvodu na podstránky | Zobrazenie navigačnej cesty a prechody medzi stránkami boli skontrolované v prehliadači. |
+| Časti úvodnej stránky sa na podobných pozadiach vizuálne zlievali. | Rýchle odkazy a časť „Ako to funguje“ majú sivé pozadia. Výber vyšetrení má biele pozadie, takže sa jednotlivé časti dajú ľahšie rozoznať pri posúvaní stránky. | Vizuálne porovnanie úvodnej stránky | Rozloženie a pozadia boli skontrolované na počítači aj pri mobilnej šírke. |
+| Pri vyhľadávaní pracoviska alebo lekára na počítači je samostatné tlačidlo s lupou nadbytočné. | Výsledky sa filtrujú už počas písania. Tlačidlo s lupou sa zobrazuje pri mobilnej šírke a presunie používateľa k výsledkom. | Kontrola vyhľadávania v krokoch výberu pracoviska a termínu | Okamžité filtrovanie a zobrazenie lupy podľa šírky boli overené v Chrome pri šírkach 320, 390 a 1440 px. |
+| Profil zobrazoval všetky nastavenia v jednom dlhom zozname. | Profil je rozdelený na tri záložky „Údaje profilu“, „Všeobecné nastavenia“ a „Zabezpečenie“. | Kontrola rozloženia profilu | Prepínanie záložiek myšou aj klávesnicou bolo overené pri mobilnej a počítačovej šírke. |
+| Pri čítaní podrobností bolo potrebné prechádzať medzi obsahom stránky a samostatnými panelmi. | Kontakty sa rozbalia nad pätou, podrobnosti termínu pod príslušnou kartou a prehľad vyšetrenia priamo na stránke prípravy. | Kontrola umiestnenia podrobností v jednotlivých scenároch | Otvorenie a zatvorenie rozbaľovacích častí bolo skontrolované v Chrome. |
+
+<!-- Odkazy na FigJam alebo Figma Design možno doplniť v tejto sekcii. -->

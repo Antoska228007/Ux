@@ -1,5 +1,10 @@
+import { useRef } from "react";
 import type { BookingWorkplace } from "../../booking";
+import BookingIcon from "../../components/booking/BookingIcon";
+import BookingSearch from "../../components/booking/BookingSearch";
+import WorkplaceMap from "../../components/booking/WorkplaceMap";
 import { bookingWorkplaces } from "../../data/bookingOptions";
+import { normalizeSearchText } from "../../search";
 
 export default function WorkplacePage({
   booking: { workplace: selectedWorkplace, address: selectedAddress },
@@ -18,84 +23,68 @@ export default function WorkplacePage({
   onSelectWorkplace: (workplace: BookingWorkplace) => void;
   onWorkplaceDetails: (workplace: BookingWorkplace) => void;
 }) {
-  const search = query.toLowerCase();
-  const visibleWorkplaces = showAllWorkplaces || query
-    ? bookingWorkplaces.filter(({ workplace }) => workplace.toLowerCase().includes(search))
+  const results = useRef<HTMLDivElement>(null);
+  const search = normalizeSearchText(query);
+  const visibleWorkplaces = showAllWorkplaces || search
+    ? bookingWorkplaces.filter(({ workplace, address }) => normalizeSearchText(`${workplace} ${address}`).includes(search))
     : [{ workplace: selectedWorkplace, address: selectedAddress }];
 
   return (
     <>
       <h1 className="sr-only">Vyberte pracovisko</h1>
-      <div className="workplace-map" aria-label="Mapa pracovísk">
-        <svg viewBox="0 0 1000 450" preserveAspectRatio="none" aria-hidden="true">
-          <rect width="1000" height="450" fill="#e4e8e2" />
-          <path
-            d="M-30 350 Q200 160 500 330 T1030 260"
-            fill="none"
-            stroke="#d2e5eb"
-            strokeWidth="45"
-          />
-          <path
-            d="M-20 100 L1050 300 M260 -20 L400 480 M-20 400 L1050 30 M700 -20 L630 480 M0 210 L1000 210"
-            fill="none"
-            stroke="#fff"
-            strokeWidth="18"
-          />
-        </svg>
-        {bookingWorkplaces.map((place, index) => {
-          const selected = selectedWorkplace === place.workplace;
-          return (
-            <button
-              key={place.workplace}
-              className={`map-pin pin-${index}${selected ? " selected" : ""}`}
-              aria-label={`${index + 1}. ${place.workplace}`}
-              aria-pressed={selected}
-              onClick={() => onSelectWorkplace(place)}
-            >
-              {index + 1}
-            </button>
-          );
-        })}
-      </div>
+      <WorkplaceMap selectedWorkplace={selectedWorkplace} onSelectWorkplace={onSelectWorkplace} />
       <div className="place-search">
         <button
-          className="light-button"
+          type="button"
+          className="light-button workplace-filter"
           aria-expanded={showAllWorkplaces}
+          aria-controls="booking-workplace-results"
           onClick={onToggleWorkplaces}
         >
-          ▽ Filtre
+          <BookingIcon name="filter" />
+          Filtre
         </button>
-        <input
-          aria-label="Vyhľadať mesto alebo pracovisko"
-          placeholder="Vyhľadať mesto alebo pracovisko"
-          value={query}
-          onChange={event => onQueryChange(event.target.value)}
+        <BookingSearch
+          label="Vyhľadať mesto alebo pracovisko"
+          query={query}
+          onQueryChange={onQueryChange}
+          onSubmit={() => results.current?.focus()}
         />
       </div>
-      {visibleWorkplaces.map(place => (
-        <article className="flow-panel flow-choice" key={place.workplace}>
-          <div>
-            <h3>{place.workplace}</h3>
-            <p>⌖ {place.address}</p>
-          </div>
-          <div>
-            {selectedWorkplace === place.workplace ? <span className="status-badge">Vybrané</span> : (
-              <button className="dark-button" onClick={() => onSelectWorkplace(place)}>
-                Vybrať pracovisko
-              </button>
-            )}
-            <button
-              className="light-button"
-              onClick={() => {
-                onSelectWorkplace(place);
-                onWorkplaceDetails(place);
-              }}
-            >
-              Detail pracoviska
-            </button>
-          </div>
-        </article>
-      ))}
+      <div id="booking-workplace-results" role="region" aria-label="Výsledky vyhľadávania pracovísk" ref={results} tabIndex={-1}>
+        {visibleWorkplaces.map(place => {
+          const number = bookingWorkplaces.findIndex(item => item.workplace === place.workplace) + 1;
+          const selected = selectedWorkplace === place.workplace;
+          return (
+            <article className={`flow-panel place-choice${selected ? " selected" : ""}`} key={place.workplace}>
+              <div>
+                <h3>
+                  {number > 0 && <span className="workplace-number" aria-hidden="true">{number}</span>}
+                  {place.workplace}
+                </h3>
+                <p className="place-choice-address"><BookingIcon name="pin" />{place.address}</p>
+              </div>
+              <div className="place-choice-actions">
+                {selected ? <span className="status-badge">Vybrané</span> : (
+                  <button className="dark-button" onClick={() => onSelectWorkplace(place)}>
+                    Vybrať pracovisko
+                  </button>
+                )}
+                <button
+                  className="light-button"
+                  onClick={() => {
+                    onSelectWorkplace(place);
+                    onWorkplaceDetails(place);
+                  }}
+                >
+                  Detail pracoviska
+                </button>
+              </div>
+            </article>
+          );
+        })}
+        {visibleWorkplaces.length === 0 && <p role="status">Nenašli sa žiadne pracoviská.</p>}
+      </div>
     </>
   );
 }

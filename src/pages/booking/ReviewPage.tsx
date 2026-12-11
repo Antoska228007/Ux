@@ -15,18 +15,18 @@ export default function ReviewPage({
   return (
     <>
       <h1 className="sr-only">Skontrolujte a potvrďte objednanie</h1>
-      <section className="flow-panel">
+      <section className="flow-panel review-panel">
         <h2>Termín vyšetrenia</h2>
         <BookingSummary booking={booking} onEdit={go} />
       </section>
-      <section className="flow-panel">
-        <div className="section-title">
+      <section className="flow-panel review-panel">
+        <div className="review-panel-heading">
           <h2>Moje údaje</h2>
           <button className="light-button" onClick={openProfile}>Upraviť údaje</button>
         </div>
         <dl className="patient-data">
           <dt>Meno a priezvisko</dt>
-          <dd>{demoPatient.name}</dd>
+          <dd><strong>{demoPatient.name}</strong></dd>
           <dt>E-mail</dt>
           <dd>{demoPatient.email}</dd>
           <dt>Telefón</dt>

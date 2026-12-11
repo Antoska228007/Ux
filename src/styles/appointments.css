@@ -24,84 +24,119 @@
   margin: 0;
 }
 
-.appointment  {
+.appointment {
   border: 1px solid #ddd;
-  padding: 20px;
-  margin-bottom: 22px;
+  border-radius: 4px;
+  padding: clamp(12px, 1.6vw, 22px);
+  margin-bottom: clamp(12px, 1.5vw, 20px);
 }
 
-.appointment-head  {
+.appointment-head {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 12px;
 }
 
-.appointment-head h3  {
-  font-size: 24px;
-}
-
-.appointment-head p  {
-  margin: 8px 0;
-}
-
-.appointment-head > span  {
-  align-self: flex-start;
-  background: #e7f4ed;
-  color: #287a55;
-  border: 1px solid #c7e4d5;
-  padding: 7px 25px;
-  border-radius: 20px;
+.appointment-head h3 {
+  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
   font-weight: 700;
+  line-height: 1.25;
 }
 
-.past .appointment-head > span  {
+.appointment-head p {
+  margin-top: 4px;
+  color: var(--muted-text);
+  font-size: clamp(.85rem, 1.2vw, 1rem);
+}
+
+.appointment-head .status-badge {
+  padding: 4px clamp(8px, 1.5vw, 22px);
+  border-radius: 10px;
+  font-size: clamp(.75rem, 1.05vw, .875rem);
+}
+
+.past .appointment-head .status-badge {
   background: #eee;
   color: #555;
   border-color: #ddd;
 }
 
-.appointment-info  {
+.appointment-info {
   display: grid;
-  grid-template-columns: 1fr 180px;
-  align-items: center;
-  gap: 10px 30px;
-  margin: 18px 0;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px 24px;
+  margin: clamp(12px, 1.55vw, 22px) 0;
 }
 
-.appointment-info strong  {
-  font-size: 21px;
+.appointment-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: clamp(.95rem, 1.5vw, 1.25rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
-.appointment-info b  {
-  background: #f3f3f3;
-  padding: 9px 28px;
-  width: max-content;
-  grid-row: 2;
+.appointment-meta > .booking-icon {
+  color: #737973;
 }
 
-.appointment-info strong:last-child  {
-  grid-column: 2;
-  grid-row: 1 / span 2;
+.appointment-meta .booking-date {
+  font-weight: 700;
 }
 
-.progress  {
+.appointment-meta .booking-time {
+  margin-top: 8px;
+}
+
+.appointment-progress {
   border-top: 1px solid #ddd;
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding-top: 16px;
+  gap: 10px clamp(8px, 1.6vw, 20px);
+  padding-top: 12px;
+  font-size: clamp(.85rem, 1.2vw, 1rem);
 }
 
-.progress progress {
-  flex: 1;
-  min-width: 40px;
+.appointment-progress progress {
+  width: min(35%, 420px);
+  margin-inline-start: auto;
   height: 8px;
 }
 
-.appointment-actions  {
+.appointment-preparation-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #24629a;
+}
+
+.appointment-preparation-info .booking-icon {
+  border-radius: 50%;
+  background: #eaf3fa;
+}
+
+.appointment-actions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 16px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(8px, 1.1vw, 14px);
+  margin-top: 12px;
+}
+
+.appointment.past .appointment-actions {
+  grid-template-columns: minmax(0, 300px);
+}
+
+.appointment-actions button {
+  min-height: 44px;
+  padding-inline: 8px;
+  font-size: clamp(.85rem, 1.15vw, 1rem);
+}
+
+.appointment-actions .danger-button {
+  background: #fff;
 }
 
 .appointment-details-chevron {

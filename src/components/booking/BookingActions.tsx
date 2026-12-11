@@ -1,23 +1,19 @@
 import Arrow from "../Arrow";
 
-type SecondaryAction =
-  | { onContact: () => void; back?: never }
-  | { back: { label: string; onClick: () => void }; onContact?: never };
-
 export default function BookingActions({
-  onContact,
   back,
   onNext,
   nextLabel,
 }: {
+  back: { label: string; onClick: () => void };
   onNext: () => void;
   nextLabel: string;
-} & SecondaryAction) {
+}) {
   return (
     <div className="outcome-actions">
-      <button className="light-button" onClick={back?.onClick ?? onContact}>
-        <span aria-hidden="true">{back ? "←" : "⌕"}</span>
-        {back?.label ?? "Kontaktovať nás"}
+      <button className="light-button" onClick={back.onClick}>
+        <span aria-hidden="true">←</span>
+        {back.label}
       </button>
       <button className="dark-button" onClick={onNext}>
         {nextLabel} <Arrow />

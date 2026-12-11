@@ -1,6 +1,7 @@
 import { formatBookingDate, type Appointment } from "../booking";
-import { abdominalUltrasoundTitle } from "../data/examItems";
+import { abdominalUltrasoundTitle, examItems } from "../data/examItems";
 import { countCompletedSteps, preparationSteps } from "../data/preparationSteps";
+import BookingIcon from "./booking/BookingIcon";
 import DisclosurePanel from "./DisclosurePanel";
 
 export default function AppointmentCard({
@@ -18,6 +19,7 @@ export default function AppointmentCard({
 }) {
   const { id, exam, date, time, workplace, address, doctor, completed, past } = appointment;
   const formattedDate = formatBookingDate(date);
+  const subtitle = examItems.find(item => item.title === exam)?.subtitle;
   const hasPreparationSteps = exam === abdominalUltrasoundTitle;
   const completedCount = past ? 0 : countCompletedSteps(completed);
   const totalSteps = preparationSteps.length;
@@ -28,22 +30,37 @@ export default function AppointmentCard({
       <div className="appointment-head">
         <div>
           <h3>{exam}</h3>
-          <p>{hasPreparationSteps ? "Ultrazvukové vyšetrenie" : exam}</p>
+          {subtitle && <p>{subtitle}</p>}
         </div>
-        <span>{past ? "Minulý termín" : "Potvrdené"}</span>
+        <span className="status-badge">{past ? "Minulý termín" : "Potvrdené"}</span>
       </div>
       <div className="appointment-info">
-        <strong>{formattedDate}</strong>
-        <b>{time}</b>
-        <strong>{workplace}</strong>
+        <div className="appointment-meta">
+          <BookingIcon name="calendar" />
+          <div>
+            <time className="booking-date" dateTime={date}>{formattedDate}</time>
+            <time className="booking-time" dateTime={`${date}T${time}`}>{time}</time>
+          </div>
+        </div>
+        <div className="appointment-meta">
+          <BookingIcon name="pin" />
+          <strong>{workplace}</strong>
+        </div>
       </div>
       {!past && (
-        <div className="progress">
+        <div className="appointment-progress">
           <strong>Príprava:</strong>
-          <span>
-            {hasPreparationSteps ? `${completedCount} zo ${totalSteps} krokov` : "Pokyny ešte neotvorené"}
-          </span>
-          <progress aria-label={`Príprava: ${exam}`} max={totalSteps} value={completedCount} />
+          {hasPreparationSteps ? (
+            <>
+              <span>{completedCount} zo {totalSteps} krokov</span>
+              <progress aria-label={`Príprava: ${exam}`} max={totalSteps} value={completedCount} />
+            </>
+          ) : (
+            <span className="appointment-preparation-info">
+              <BookingIcon name="info" />
+              Pokyny ešte neotvorené
+            </span>
+          )}
         </div>
       )}
       <div className="appointment-actions">
