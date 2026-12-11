@@ -15,10 +15,9 @@ Otvorte [localhost:8443](http://localhost:8443/). Príkaz `npm run build` vytvor
 
 ## Videoprezentácia finálneho prototypu
 
-[Videoprezentácia na YouTube](DOPLNIT_ODKAZ_NA_VIDEO)
+Videoprezentácia na google disk
 
-<!-- TODO (autor): Nahraď DOPLNIT_ODKAZ_NA_VIDEO skutočným odkazom YouTube. Rovnaký odkaz vlož do odovzdávky a over ho bez prihlásenia.
-Nastav viditeľnosť na Unlisted. Video má mať najviac 3 minúty a má ukázať úspešné objednanie, obsadený termín s návratom k výberu času a rozloženie pri šírke telefónu. Použi ukážkové údaje a zábery, na ktoré máš súhlas. Ak povaha projektu bráni zverejneniu, dohodni sa vopred s cvičiacim. -->
+https://drive.google.com/file/d/12qiuueBrAUIPpR31uBjVia62HCFrFqEv/view?usp=sharing
 
 ## Scenáre na vyskúšanie
 
@@ -34,10 +33,9 @@ Oba výsledky objednania, návrat k výberu času a príprava boli overené v Ch
 
 - **Zmeny oproti digitálnemu prototypu.** Obrazovky z exportu Figma Make sú prepojené do funkčného procesu od vyhľadania vyšetrenia po potvrdenie a prípravu. Zmena obsadeného termínu zachová výber vyšetrenia a pracoviska. Vyhľadávanie filtruje názvy aj typy vyšetrení a zobrazuje stav bez výsledkov. Rozhranie používa spoločné komponenty pre kroky, tlačidlá a prehľad údajov.
 - **Pôvodné rozhodnutie, ktoré sa ukázalo ako nesprávne.** Pôvodný export zobrazoval pri vstupe do objednania vyhľadávacie pole so stále rovnakým zoznamom. Keďže pole navádzalo na zadanie názvu, výsledky teraz reagujú na text aj na filter typu.
-- **Otvorený problém.** Používateľ so žiadankou musí vyhľadať vyšetrenie podľa názvu alebo typu. Prototyp žiadanku nespracúva.
-- **Ďalšia iterácia.** Overil by som, či používateľ vie vybrať správne vyšetrenie podľa názvu na vzorovej žiadanke a či pri obsadenom termíne nájde a potvrdí náhradný čas na telefóne bez pomoci.
+- **Otvorený problém.** Výber vyšetrenia zo žiadanky zostáva v katalógu iba vizuálnym prvkom. Používateľ musí vyšetrenie vyhľadať podľa názvu.
+- **Ďalšia iterácia.** Po viacerých zmenách v systéme by som v ďalšej iterácii overil, ako si používateľ poradí s komunikáciou cez telefón či počítač, a zároveň porovnal nové testy s predchádzajúcimi.
 
-<!-- TODO (autor): Porovnaj reflexiu s pôvodným digitálnym prototypom. Príklad s vyhľadávaním vychádza z dodaného exportu. Ak pôvodný návrh alebo prvé testovanie ukázali iné chybné rozhodnutie, uveď tu konkrétne zistenie, jeho dôsledok a zmenu. -->
 
 ## Štruktúra implementácie
 
@@ -51,7 +49,18 @@ Vo Figma Make vznikol základ rozhrania, z ktorého bol exportovaný projekt Rea
 | `src/styles/`, `public/` | Štýly a grafické podklady |
 | `tests/` | Kontroly navigácie a dostupnosti ukážkového termínu |
 
+## použitia generatívnej AI
+
+Použitie AI: Áno
+Nástroje: ChatGPT, Figma Make
+Účely: Figma Make mi pomohol preniesť môj prototyp do Reactu. Hoci urobil veľa chýb, ktoré som musel opravovať ručne, aj tak to bolo rýchlejšie. Taktiež mi AI pomáhala opravovať chyby, upravovať texty a vymýšľať nové nápady a vylepšenia.
+Kritické posúdenie: Aj keď bol ten prenos trochu krivý, prácu to aj tak urýchlilo. Mne už stačilo len odstrániť nezmysly a opraviť nedostatky a opakovania.
+
 ## Nepovinné podklady
+
+odkaz na FigmaJam
+
+https://www.figma.com/board/RhJh7sSH1cuXlLsfMO04N9/Untitled?t=EO5Ms4u3co9EbkcD-6
 
 ### Prehľad zmien oproti digitálnemu prototypu
 
@@ -64,5 +73,3 @@ Vo Figma Make vznikol základ rozhrania, z ktorého bol exportovaný projekt Rea
 | Pri vyhľadávaní pracoviska alebo lekára na počítači je samostatné tlačidlo s lupou nadbytočné. | Výsledky sa filtrujú už počas písania. Tlačidlo s lupou sa zobrazuje pri mobilnej šírke a presunie používateľa k výsledkom. | Kontrola vyhľadávania v krokoch výberu pracoviska a termínu | Okamžité filtrovanie a zobrazenie lupy podľa šírky boli overené v Chrome pri šírkach 320, 390 a 1440 px. |
 | Profil zobrazoval všetky nastavenia v jednom dlhom zozname. | Profil je rozdelený na tri záložky „Údaje profilu“, „Všeobecné nastavenia“ a „Zabezpečenie“. | Kontrola rozloženia profilu | Prepínanie záložiek myšou aj klávesnicou bolo overené pri mobilnej a počítačovej šírke. |
 | Pri čítaní podrobností bolo potrebné prechádzať medzi obsahom stránky a samostatnými panelmi. | Kontakty sa rozbalia nad pätou, podrobnosti termínu pod príslušnou kartou a prehľad vyšetrenia priamo na stránke prípravy. | Kontrola umiestnenia podrobností v jednotlivých scenároch | Otvorenie a zatvorenie rozbaľovacích častí bolo skontrolované v Chrome. |
-
-<!-- Odkazy na FigJam alebo Figma Design možno doplniť v tejto sekcii. -->
